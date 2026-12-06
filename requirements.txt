@@ -1,0 +1,6 @@
+﻿pyyaml
+requests
+pytest
+psutil
+tabulate
+streamlit
