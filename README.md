@@ -36,26 +36,3 @@ pytest -q
 
 1 question, 1 scorer, 1 model. A worked example, not a result. The AI was 50 points more generous than the human. With n=4 facts, the AI 100 means 4 of 4 extracted facts supported, not that the answer is correct. The gap may be extraction as much as verification.
 
-## Pre-registration log
-
-- Score scale: 0-100 per module. Weights sum to 100. /1000 composite only shown with 2+ modules.
-- Fact-correctness: FActScore binary support, precision not recall.
-- Agreement: mean absolute difference. No Cohens kappa (needs 2+ raters).
-- AI score hidden from the human until submit.
-- Hardware fit: llama3.2:1b, max_tokens 512, timeout 300s, from measured probe (8.3 GB RAM, 33s trivial call).
-- Per-fact verification after batched verify failed to count reliably on a 1B model.
-- Parse failure: whole module marked parse_ok=False, no score. No silent default.
-
-## Limitations
-
-- Single scorer, single question, single model. Agreement is illustrative.
-- Precision, not recall.
-- Small n per score (4 facts on a 2400-char answer). Every score shows n.
-- 1B judge mislabels some claims and extracts opinions as facts.
-- Reference answer is a benchmark, not ground truth.
-- Stage 1 and 2 use the same model - known circularity.
-- seed_q2 attempted and failed (unparseable per-fact verify). Removed from the shipped question set, not reported as a score. Planned fix: per-fact retry with explicit unknown status.
-
-## What would make this conclusive
-
-20+ questions, a second human scorer (inter-rater ceiling), and more than one model. The harness supports all three; the data does not include them.
