@@ -1,0 +1,15 @@
+# Project config. Model name is never hardcoded elsewhere.
+model:
+  name: "llama3.2:1b"
+  timeout_s: 300      # raised: real scoring calls are much slower than trivial ones
+  max_tokens: 1024     # lowered from 1024: thin RAM headroom (probe: 1.59 GB free)
+
+cache:
+  dir: "data/cache"
+
+# Stage 2 module agents. Weights are percentages and must sum to 100
+# once all modules exist. Add a module = add an entry here + a class in
+# src/modules/ registered in src/modules/__init__.py.
+modules:
+  - name: fact_correctness
+    weight: 100
