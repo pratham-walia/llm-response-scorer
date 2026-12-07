@@ -34,5 +34,4 @@ pytest -q
 |---|---|---|---|---|---|
 | seed_q1 | fact_correctness | 100 | 50 | 50 | 4 |
 
-1 question, 1 scorer, 1 model. A worked example, not a result. The AI was 50 points more generous than the human. With n=4 facts, the AI 100 means 4 of 4 extracted facts supported, not that the answer is correct. The gap may be extraction as much as verification.
 
