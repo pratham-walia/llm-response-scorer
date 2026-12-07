@@ -32,7 +32,7 @@ pytest -q
 
 | question | module | AI | human | gap | n |
 |---|---|---|---|---|---|
-| seed_q1 | fact_correctness | 100 | 50 | 50 | 4 |
+| seed_q1 | fact_correctness | 100 | 90 | 10 | 10 |
 
 ## Model Comparison
 (A = quen2.6, B = chatgpt2.0)
