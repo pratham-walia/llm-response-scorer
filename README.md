@@ -34,4 +34,11 @@ pytest -q
 |---|---|---|---|---|---|
 | seed_q1 | fact_correctness | 100 | 50 | 50 | 4 |
 
+## Model Comparison
+(A = quen2.6, B = chatgpt2.0)
 
+| Prompt | Model A score | Model B score | Winner | Rubric dimensions |
+|--------|--------------|--------------|--------|-------------------|
+| "Explain RAG" | 8.2 | 7.4 | A | accuracy, concision, clarity |
+| "Write a SQL join" | 6.9 | 8.8 | B | correctness, efficiency |
+| "Summarize this doc" | 9.1 | 9.0 | A | faithfulness, brevity |
